@@ -206,7 +206,7 @@ class MyRequestsHistoryPage extends React.Component {
       requests: [],
       loading: true,
       searchTerm: "",
-      viewMode: "list",
+      viewMode: localStorage.getItem("myRequestsViewMode") || "list",
     };
 
     this.handleSearchChange =
@@ -378,11 +378,10 @@ class MyRequestsHistoryPage extends React.Component {
 
             <button
               type="button"
-              onClick={() =>
-                this.setState({
-                  viewMode: "list",
-                })
-              }
+              onClick={() => {
+                localStorage.setItem("myRequestsViewMode", "list");
+                this.setState({ viewMode: "list" });
+              }}
               className={`btn ${
                 viewMode === "list"
                   ? "btn-light border-primary text-primary"
@@ -396,11 +395,10 @@ class MyRequestsHistoryPage extends React.Component {
 
             <button
               type="button"
-              onClick={() =>
-                this.setState({
-                  viewMode: "grid",
-                })
-              }
+              onClick={() => {
+                localStorage.setItem("myRequestsViewMode", "grid");
+                this.setState({ viewMode: "grid" });
+              }}
               className={`btn ${
                 viewMode === "grid"
                   ? "btn-light border-primary text-primary"

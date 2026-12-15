@@ -38,7 +38,7 @@ class VerifyCodePage extends React.Component {
           localStorage.setItem("token", json.token);
           localStorage.setItem("role", json.role);
           localStorage.removeItem("pending_mobile");
-          this.props.navigate("/notifications");
+          this.props.navigate("/");
         } else {
           this.setState({ errorMessage: json.message || "کد وارد شده اشتباه است" });
         }
